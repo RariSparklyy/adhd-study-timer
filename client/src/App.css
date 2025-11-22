@@ -1,0 +1,196 @@
+/* Variables for easy color changes */
+:root {
+  --primary: #4f46e5;       /* Indigo */
+  --primary-hover: #4338ca;
+  --bg-color: #f3f4f6;      /* Light Grey */
+  --card-bg: #ffffff;
+  --text-main: #1f2937;
+  --text-muted: #6b7280;
+  --success: #22c55e;       /* Green */
+  --accent: #fef08a;        /* Yellow/Note color */
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+}
+
+/* --- Layout Containers --- */
+.app-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.header {
+  margin-bottom: 2rem;
+}
+
+.header h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Two equal columns */
+  gap: 2rem;
+}
+
+/* On small screens, stack them */
+@media (max-width: 768px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- Cards --- */
+.card {
+  background-color: var(--card-bg);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  margin-bottom: 1.5rem;
+}
+
+/* --- Timer Section --- */
+.timer-card {
+  text-align: center;
+  border: 2px solid #e0e7ff;
+}
+
+.mode-toggles {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.mode-btn {
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.mode-btn.active-focus { background-color: #e0e7ff; color: var(--primary); }
+.mode-btn.active-break { background-color: #dcfce7; color: var(--success); }
+
+.timer-display {
+  font-size: 5rem;
+  font-family: monospace;
+  font-weight: bold;
+  margin: 1.5rem 0;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.control-btn {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  transition: transform 0.1s;
+}
+
+.control-btn:active { transform: scale(0.95); }
+.btn-primary { background-color: var(--primary); color: white; }
+.btn-secondary { background-color: #e5e7eb; color: #4b5563; }
+
+/* --- Task List --- */
+.input-group {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 1rem;
+}
+
+.input-group input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.btn-add {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0 20px;
+  cursor: pointer;
+}
+
+.task-list {
+  list-style: none;
+  padding: 0;
+}
+
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  background-color: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+}
+
+.ai-badge-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  background-color: #f3e8ff;
+  color: #7e22ce;
+  border: 1px solid #e9d5ff;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.ai-badge-btn:hover { background-color: #e9d5ff; }
+
+/* --- Reflection Section --- */
+.reflection-area {
+  width: 100%;
+  height: 250px;
+  padding: 1rem;
+  border: 1px solid #fef9c3;
+  background-color: #fefce8; /* Light yellow */
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  resize: none;
+  font-family: inherit;
+  box-sizing: border-box; /* Fixes padding overflow */
+}
+
+.btn-save {
+  background-color: #1f2937;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  float: right;
+}
